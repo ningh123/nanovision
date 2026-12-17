@@ -1,0 +1,24 @@
+{
+  "id": "tpl.no_parking.v1",
+  "type": "no_parking",
+  "name": "No-parking zone",
+  "category": "vehicle",
+  "description": "Raises an alarm when a vehicle dwells inside the zone longer than the configured time (fire lane, hydrant, blocked gate) and clears after the vehicle leaves. First-class vehicle dwell semantics: vehicle classes only, payload carries the dwell duration.",
+  "defaults": {
+    "objects": ["car", "truck"],
+    "confidence": 0.5,
+    "min_duration_seconds": 60.0,
+    "cooldown_seconds": 60.0,
+    "severity": "high",
+    "resolve_mode": "auto",
+    "escalation": [{"after_seconds": 300, "severity": "critical"}],
+    "params": {
+      "objects": ["car", "truck", "bus"],
+      "dwell_seconds": 60.0,
+      "clear_after_seconds": 10.0
+    }
+  },
+  "zone_hint": "Draw a polygon over the restricted parking area (fire lane, no-stopping strip, loading bay).",
+  "needs_zone": true,
+  "pack": "parking"
+}

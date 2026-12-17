@@ -1,0 +1,12 @@
+{
+  "id": "footfall",
+  "name": "Footfall Analytics",
+  "version": "1.0.0",
+  "description": "Visitor analytics: doorway tripwire in/out/net counters, live occupancy gauges per zone and a usage heatmap. Metric-only — no alarms, no extra model stage required.",
+  "categories": ["metric"],
+  "stages": [],
+  "labels": {},
+  "template_ids": ["tpl.counting.v1", "tpl.zone_count.v1", "tpl.hotspot.v1"],
+  "metrics": ["counting.count_in", "counting.count_out", "counting.count_net", "zone.count", "hotspot.peak"],
+  "requirements": {"family_types": ["counting", "zone_count", "hotspot"]}
+}

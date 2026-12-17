@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Runtime data (created by the product)
+data/
+snapshots/
+recordings/
+clips/
+logs/
+
+# Model weights (never vendored: Ultralytics downloads yolo11n.pt on demand and
+# the product resolves weight names against data/models/ first; the external
+# harness looks for <repo>/yolo11n.pt and skips its real-detector cells if absent)
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# External test tools (cloned on demand, never vendored — see docs/EXTERNAL-TESTS.md)
+.external/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp

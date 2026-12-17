@@ -1,0 +1,23 @@
+{
+  "id": "tpl.hotspot.v1",
+  "type": "hotspot",
+  "name": "Usage heatmap",
+  "category": "metric",
+  "description": "Metric-only heatmap: accumulates presence counts into a grid over the zone (or full frame), emitting hotspot.cells and hotspot.peak for heatmap widgets. Cells expire after the configured window.",
+  "defaults": {
+    "objects": ["person"],
+    "confidence": 0.5,
+    "min_duration_seconds": 0.0,
+    "cooldown_seconds": 0.0,
+    "severity": "low",
+    "resolve_mode": "manual",
+    "params": {
+      "grid": 16,
+      "window_seconds": 600,
+      "interval_seconds": 5
+    }
+  },
+  "zone_hint": "Optionally draw the area to heatmap; without a zone the full frame is used.",
+  "needs_zone": false,
+  "pack": "footfall"
+}

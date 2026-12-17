@@ -1,0 +1,1511 @@
+/* ==========================================================================
+   NanoVision — Settings page (Cameras / Rules & Templates / Storage &
+   Data / System & Health / Preferences & Access).
+   Owned by the Alerts/Settings agent. Loaded on demand via ensureStyles()
+   (pages/settings.js, helpers) with the unique link id `nvx-settings-css`.
+   Self-contained on top of the tokens/base components in nanovision.css.
+   ========================================================================== */
+
+/* ---- shell / sub-navigation ---------------------------------------------- */
+
+.nvs-page {
+  padding: 18px 20px 44px;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nvs-page-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nvs-page-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.nvs-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.nvs-layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.nvs-subnav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  position: sticky;
+  top: 0;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.nvs-subnav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.nvs-subnav-item:hover {
+  color: var(--text);
+  background: var(--panel2);
+  text-decoration: none;
+}
+
+.nvs-subnav-item.active {
+  color: var(--text);
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.nvs-content {
+  min-width: 0;
+}
+
+.nvs-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.nvs-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nvs-h2 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ---- generic controls ----------------------------------------------------- */
+
+.nvx-chip-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.nvx-chip-toggle:hover {
+  color: var(--text);
+  border-color: #33445f;
+}
+
+.nvx-chip-toggle.active {
+  color: #eaf2ff;
+  border-color: rgba(96, 165, 250, 0.55);
+  background: rgba(59, 130, 246, 0.18);
+}
+
+.nvs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+  min-width: 0;
+}
+
+.nvs-field-full {
+  grid-column: 1 / -1;
+}
+
+.nvs-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.nvs-hint {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.nvs-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px 14px;
+}
+
+.nvs-range-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.nvs-range-row input[type="range"] {
+  flex: 1;
+  min-width: 110px;
+}
+
+.nvs-range-val {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  min-width: 62px;
+  text-align: right;
+}
+
+.nvs-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.nvs-check-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.nvs-switch {
+  position: relative;
+  display: inline-flex;
+  width: 34px;
+  height: 19px;
+  flex: none;
+}
+
+.nvs-switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.nvs-switch-ui {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.nvs-switch-ui::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.nvs-switch input:checked + .nvs-switch-ui {
+  background: rgba(59, 130, 246, 0.35);
+  border-color: rgba(96, 165, 250, 0.6);
+}
+
+.nvs-switch input:checked + .nvs-switch-ui::after {
+  transform: translateX(15px);
+  background: var(--accent-2);
+}
+
+.nvs-switch input:disabled + .nvs-switch-ui {
+  opacity: 0.5;
+}
+
+.nvs-error-text {
+  font-size: 12px;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  line-height: 1.5;
+}
+
+.nvs-warn-text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--warn);
+  line-height: 1.5;
+}
+
+.nvs-note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  border-left: 2px solid var(--border);
+  padding-left: 10px;
+}
+
+.nvs-kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 12.5px;
+  padding: 3px 0;
+}
+
+.nvs-kv .nvs-k {
+  color: var(--muted);
+  flex: none;
+}
+
+.nvs-kv .nvs-v {
+  text-align: right;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.nvs-kbadge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 1px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.nvs-kbadge.onvif {
+  color: var(--accent-2);
+  border-color: rgba(96, 165, 250, 0.45);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.nvs-kbadge.metric {
+  color: var(--accent-2);
+  border-color: rgba(96, 165, 250, 0.45);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.nvs-kbadge.autoresolve {
+  color: var(--ok);
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.nvs-kbadge.schedule {
+  color: var(--warn);
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.nvs-kbadge.actions {
+  color: var(--accent-2);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.nvs-kbadge.pack {
+  color: var(--accent);
+  border-color: rgba(59, 130, 246, 0.5);
+  background: rgba(59, 130, 246, 0.08);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nvs-empty {
+  gap: 6px;
+}
+
+.nvs-empty-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nvs-skel-row {
+  height: 44px;
+  margin-bottom: 8px;
+}
+
+.nvs-spin {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent-2);
+  animation: nvsSpin 0.7s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes nvsSpin {
+  to { transform: rotate(360deg); }
+}
+
+.nvs-test-result-line {
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  margin-top: 6px;
+}
+
+.nvs-test-result-line.ok {
+  color: var(--ok);
+  border-color: rgba(34, 197, 94, 0.4);
+  background: rgba(34, 197, 94, 0.07);
+}
+
+.nvs-test-result-line.fail {
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.07);
+}
+
+/* ---- cards ---------------------------------------------------------------- */
+
+.nvs-card {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nvs-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  flex-wrap: wrap;
+}
+
+.nvs-card-head .btn {
+  margin-left: auto;
+}
+
+.nvs-scope-label {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* ---- tables --------------------------------------------------------------- */
+
+.nvs-table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: auto;
+  background: var(--panel);
+}
+
+.nvs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.nvs-table th {
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel2);
+  white-space: nowrap;
+}
+
+.nvs-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: middle;
+}
+
+.nvs-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.nvs-actions-th {
+  text-align: right;
+}
+
+.nvs-name-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.nvs-sub-line {
+  font-size: 11px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 340px;
+}
+
+.nvs-status-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.nvs-actions-cell {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: flex-end;
+  white-space: nowrap;
+}
+
+.nvs-status-dot-fallback {
+  color: var(--muted);
+}
+
+/* ---- cameras dialogs ------------------------------------------------------ */
+
+.nvs-add-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nvs-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+
+.nvs-tab {
+  padding: 6px 12px;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nvs-tab:hover {
+  color: var(--text);
+}
+
+.nvs-tab.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.nvs-tab-body {
+  padding-top: 4px;
+}
+
+.nvs-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.nvs-device-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 8px 0;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.nvs-radio-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel2);
+  cursor: pointer;
+  font-size: 12.5px;
+}
+
+.nvs-radio-row:hover {
+  border-color: #33445f;
+}
+
+.nvs-radio-row.checked {
+  border-color: rgba(96, 165, 250, 0.6);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.nvs-radio-row input {
+  flex: none;
+}
+
+.nvs-radio-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.nvs-radio-sub {
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.nvs-confirm-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel2);
+  font-size: 12px;
+}
+
+.nvs-ptz-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nvs-delete-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nvs-confirm-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.nvs-impact-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.nvs-impact {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel2);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.nvs-impact-line {
+  display: flex;
+  justify-content: space-between;
+}
+
+.nvs-purge-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* stages editor */
+
+.nvs-stages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nvs-stages-row {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel2);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nvs-stages-row-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---- rules & templates ---------------------------------------------------- */
+
+.nvs-chips-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nvs-filter-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nvs-templates {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+.nvs-template-card {
+  flex: 0 0 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+}
+
+.nvs-template-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nvs-tname {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.nvs-template-card p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  flex: 1;
+}
+
+.nvs-template-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nvs-cam-group {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nvs-cam-group-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 4px;
+}
+
+.nvs-rule-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.nvs-rule-row:last-child {
+  border-bottom: none;
+}
+
+.nvs-rule-main {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  flex: 1 1 320px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.nvs-rule-name {
+  font-weight: 600;
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nvs-type-badge {
+  display: inline-block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.nvs-rule-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.nvs-rule-expand svg {
+  transition: transform 0.15s ease;
+}
+
+.nvs-rule-expand.open svg {
+  transform: rotate(-90deg);
+}
+
+.nvs-switch-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--muted);
+  flex: none;
+}
+
+.nvs-rule-detail {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 4px 16px;
+  padding: 8px 4px 2px;
+  border-top: 1px dashed var(--border);
+}
+
+.nvs-rule-detail[hidden] {
+  display: none;
+}
+
+.nvs-meta-row {
+  display: flex;
+  gap: 8px;
+  font-size: 11.5px;
+  min-width: 0;
+}
+
+.nvs-meta-k {
+  flex: none;
+  width: 96px;
+  color: var(--muted);
+}
+
+.nvs-meta-v {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.nvs-test-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 10px;
+  margin: 2px 0 6px;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: var(--radius-sm);
+  background: rgba(59, 130, 246, 0.08);
+  font-size: 12px;
+}
+
+.nvs-test-result .nvs-tr-close {
+  margin-left: auto;
+}
+
+/* capability packs */
+
+.nvs-packs-section,
+.nvs-packs-host {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nvs-packs-head {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.nvs-packs-errors {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nvs-packs-cameras {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nvs-chip-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nvs-pack-card {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nvs-pack-name {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.nvs-pack-desc {
+  line-height: 1.45;
+}
+
+.nvs-pack-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nvs-packs-out {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nvs-packs-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nvs-packs-table {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.nvs-pack-st {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 1px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.nvs-pack-st.is-created {
+  color: var(--ok);
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.nvs-pack-st.is-kept {
+  color: var(--muted);
+}
+
+.nvs-pack-st.is-would_create {
+  color: var(--accent-2);
+  border-color: rgba(96, 165, 250, 0.45);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.nvs-pack-st.is-error {
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* ---- storage & data ------------------------------------------------------- */
+
+.nvs-storage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nvs-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+}
+
+.nvs-info-card {
+  padding: 10px 12px;
+  border-left: 2px solid var(--accent);
+}
+
+.nvs-info-title {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.nvs-stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.nvs-stat-card {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nvs-stat-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+.nvs-stat-value {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.nvs-stat-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.nvs-usage-panel {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.nvs-usage-row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) 84px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.nvs-usage-label {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nvs-usage-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--panel2);
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+}
+
+.nvs-usage-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 999px;
+}
+
+.nvs-usage-val {
+  text-align: right;
+  font-size: 11.5px;
+  color: var(--text);
+}
+
+.nvs-count-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 8px;
+}
+
+.nvs-count-card {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nvs-count-value {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.nvs-count-label {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.nvs-oldest-panel,
+.nvs-scoped-panel {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nvs-oldest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 14px;
+  font-size: 12px;
+}
+
+.nvs-oldest-grid > span:nth-child(odd) {
+  color: var(--muted);
+}
+
+.nvs-scoped-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 6px 14px;
+  font-size: 12px;
+}
+
+.nvs-scoped-bytes {
+  grid-column: 1 / -1;
+}
+
+.nvs-auto-panel,
+.nvs-manual-panel,
+.nvs-maint-panel {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nvs-auto-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.nvs-auto-row {
+  display: grid;
+  grid-template-columns: minmax(170px, 1.4fr) minmax(110px, 1fr) minmax(110px, 1fr);
+  align-items: end;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.nvs-auto-type {
+  font-size: 12px;
+  font-weight: 600;
+  padding-bottom: 7px;
+}
+
+.nvs-auto-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nvs-num {
+  width: 100%;
+  min-width: 0;
+}
+
+.nvs-auto-extra {
+  margin-top: 4px;
+}
+
+.nvs-cleanup-out {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.nvs-cleanup-panel {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nvs-cleanup-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.nvs-summary-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text);
+}
+
+.nvs-summary-freed {
+  font-weight: 700;
+  color: var(--accent-2);
+  margin-top: 4px;
+}
+
+.nvs-summary-vacuum {
+  color: var(--ok);
+}
+
+.nvs-dry-note {
+  margin-top: 4px;
+}
+
+.nvs-target-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 6px 12px;
+}
+
+.nvs-target-row {
+  padding: 4px 0;
+}
+
+.nvs-scope-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nvs-radio-row input[type="radio"] {
+  accent-color: var(--accent);
+}
+
+.nvs-error-panel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: #fca5a5;
+}
+
+.nvs-error-panel .btn {
+  margin-left: auto;
+}
+
+/* ---- system & health ------------------------------------------------------ */
+
+.nvs-system-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.nvs-system-full {
+  grid-column: 1 / -1;
+}
+
+.nvs-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.nvs-group-title:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.nvs-health-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nvs-health-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+}
+
+.nvs-health-badge.is-ok {
+  color: var(--ok);
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.nvs-health-badge.is-bad {
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.nvs-health-cams {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nvs-health-cam-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 5px 8px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--panel2);
+  font-size: 12px;
+}
+
+.nvs-health-cam-name {
+  font-weight: 600;
+}
+
+.nvs-server-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ---- preferences ---------------------------------------------------------- */
+
+.nvs-prefs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+/* ---- responsive ----------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .nvs-page {
+    padding: 14px 12px 36px;
+  }
+
+  .nvs-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .nvs-subnav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .nvs-usage-row {
+    grid-template-columns: 120px minmax(0, 1fr) 72px;
+  }
+
+  .nvs-oldest-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nvs-auto-row {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .nvs-auto-type {
+    padding-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nvs-spin {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Settings v3 — collapsible advanced sections, template picker modal.
+   ========================================================================== */
+
+.nvs-page {
+  padding: 12px 20px 44px;
+}
+
+.nvs-collapse {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 0 12px;
+}
+
+.nvs-collapse > summary {
+  cursor: pointer;
+  padding: 10px 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  user-select: none;
+}
+
+.nvs-collapse[open] > summary {
+  color: var(--text);
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 10px;
+}
+
+.nvs-collapse-body {
+  padding-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nvs-packs-host.nvs-collapse .nvs-packs-head {
+  display: none;
+}
+
+.nvs-packs-body {
+  padding-bottom: 10px;
+}
+
+.nvs-storage-note {
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 8px 10px;
+}
+
+.nvs-tpl-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.nvs-tpl-card {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nvs-tpl-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nvs-tpl-head .nvs-tname {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.nvs-tpl-card p {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.nvs-tpl-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.nvs-system-server > summary {
+  padding: 10px 12px;
+  margin: 0;
+}

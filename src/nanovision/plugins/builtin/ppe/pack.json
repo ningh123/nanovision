@@ -1,0 +1,22 @@
+{
+  "id": "ppe",
+  "name": "PPE Compliance (Helmet)",
+  "version": "1.0.0",
+  "description": "Helmet compliance monitoring: a second-stage detector classifies person crops for helmet / no-helmet labels and raises a compliance alarm while a person inside the zone lacks a helmet.",
+  "categories": ["safety"],
+  "stages": [
+    {
+      "name": "ppe",
+      "kind": "detector",
+      "input": "crop:person",
+      "model": "custom:your_ppe_model.pt",
+      "classes": ["helmet", "no_helmet"],
+      "confidence": 0.4,
+      "run_every_ms": 500
+    }
+  ],
+  "labels": {"ppe": ["helmet", "no_helmet"]},
+  "template_ids": ["tpl.ppe_missing.v1"],
+  "metrics": [],
+  "requirements": {"family_types": ["label_rule"]}
+}

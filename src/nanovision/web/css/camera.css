@@ -1,0 +1,1719 @@
+/* ==========================================================================
+   NanoVision — Camera workspace (#/camera/<id>).
+   Injected at runtime via ensureCameraStyles() (<link id="nvx-camera-css">).
+   Depends on the design tokens in nanovision.css and shared form/draw/find
+   classes in pages.css + rules.css.
+   ========================================================================== */
+
+.cam-page-wrap {
+  padding: 14px 18px 44px;
+}
+
+.cam-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.cam-empty-page .panel.empty-state {
+  max-width: 520px;
+  margin: 48px auto;
+}
+
+/* ------------------------------------------------------------- header ---- */
+
+.cam-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+}
+
+.cam-header-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cam-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.cam-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cam-header-dot {
+  display: inline-flex;
+  align-items: center;
+}
+
+.cam-header-status {
+  white-space: nowrap;
+}
+
+.cam-header-meta {
+  min-height: 15px;
+}
+
+.cam-header-loc {
+  display: block;
+}
+
+.cam-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.cam-enabled-toggle {
+  user-select: none;
+}
+
+.cam-enabled-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cam-menu-btn {
+  padding: 6px 8px;
+}
+
+.cam-menu-dots {
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.cam-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 80;
+  min-width: 220px;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cam-menu[hidden] {
+  display: none !important;
+}
+
+.cam-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cam-menu-item:hover,
+.cam-menu-item:focus-visible {
+  background: var(--panel2);
+  outline: none;
+}
+
+.cam-menu-sep {
+  height: 1px;
+  background: var(--border-soft);
+  margin: 4px 2px;
+}
+
+/* ---------------------------------------------------------- workspace ---- */
+
+.cam-workspace {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cam-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cam-mode-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+}
+
+.cam-mode-note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 45%;
+}
+
+.cam-seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg1);
+  flex: none;
+}
+
+.cam-seg-btn {
+  appearance: none;
+  border: none;
+  border-right: 1px solid var(--border-soft);
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.cam-seg-btn:last-child {
+  border-right: none;
+}
+
+.cam-seg-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cam-seg-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.cam-video-host {
+  min-width: 0;
+}
+
+.cam-video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 210px);
+  min-height: 280px;
+  background: #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.cam-stream {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #000;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.cam-video-tools {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  display: flex;
+  gap: 6px;
+}
+
+.cam-tool {
+  background: rgba(10, 14, 19, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.cam-tool.active {
+  color: var(--accent-2);
+  border-color: var(--accent);
+}
+
+.cam-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 18px;
+  background: rgba(10, 14, 19, 0.82);
+  color: var(--text);
+}
+
+.cam-mask[hidden] {
+  display: none !important;
+}
+
+.cam-mask-icon {
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cam-mask-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cam-mask-sub {
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 480px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.cam-mask-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.cam-ptz-pop {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 6;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px;
+  box-shadow: var(--shadow-2);
+}
+
+/* ------------------------------------------------------- side rail/panel -- */
+
+.cam-side {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  flex: none;
+  align-self: flex-start;
+  position: sticky;
+  top: 8px;
+}
+
+.cam-rail {
+  width: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 4px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-height: 260px;
+}
+
+.cam-rail-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.cam-rail-btn:hover {
+  color: var(--text);
+  background: var(--panel2);
+}
+
+.cam-rail-btn.active {
+  color: #fff;
+  background: rgba(59, 130, 246, 0.22);
+  border-color: rgba(96, 165, 250, 0.5);
+}
+
+.cam-rail .flex-spacer {
+  flex: 1 1 auto;
+  min-height: 14px;
+}
+
+.cam-rail-toggle {
+  width: 34px;
+  height: 34px;
+}
+
+.cam-panel {
+  width: 424px;
+  max-width: min(440px, 42vw);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 150px);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 260px;
+}
+
+.cam-panel[hidden] {
+  display: none !important;
+}
+
+.cam-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-soft);
+  flex: none;
+}
+
+.cam-panel-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cam-panel-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 12px 16px;
+}
+
+.cam-panel-body > * {
+  min-width: 0;
+}
+
+.cam-panel-body [hidden] {
+  display: none !important;
+}
+
+.cam-panel-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.cam-panel-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cam-panel-empty .nvx-hint {
+  max-width: 300px;
+}
+
+.cam-panel-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 10px;
+  color: var(--sev-high);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ------------------------------------------------------- rules panel ---- */
+
+.cam-rules {
+  display: flex;
+  flex-direction: column;
+}
+
+.cam-rules-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.cam-rules-title {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.cam-rules-hint {
+  margin-bottom: 8px;
+}
+
+.cam-rules-editor {
+  position: relative;
+  height: 400px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg1);
+}
+
+.cam-rules-editor .nvx-draw-root {
+  background: transparent;
+  z-index: 1;
+}
+
+.cam-rules-editor .nvx-draw-toolbar {
+  gap: 6px;
+  padding: 6px 8px;
+}
+
+.cam-rules-editor .nvx-draw-hint {
+  max-width: 96%;
+  white-space: normal;
+  text-align: center;
+}
+
+.cam-rules-list-head {
+  margin: 12px 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+.cam-rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cam-rule-row {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg1);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cam-rule-row.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.35);
+}
+
+.cam-rule-main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  outline: none;
+}
+
+.cam-rule-main:focus-visible {
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.45);
+  border-radius: 6px;
+}
+
+.cam-rule-title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cam-rule-name {
+  font-weight: 600;
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.cam-rule-sev {
+  font-size: 10px;
+}
+
+.cam-rule-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.cam-rule-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cam-rule-switches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cam-rule-switches .nvx-switch-cell {
+  font-size: 11px;
+}
+
+.cam-rule-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cam-tpl-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.cam-tpl-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg1);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cam-tpl-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cam-tpl-name {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.cam-tpl-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+/* ------------------------------------------------------- NVR playback ---- */
+
+.cam-nvr {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cam-nvr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  min-height: 280px;
+  padding: 32px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.cam-nvr-card-icon {
+  color: var(--accent-2);
+  display: inline-flex;
+}
+
+.cam-nvr-card-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cam-nvr-card-text {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 560px;
+  word-break: break-word;
+}
+
+.cam-nvr-card-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.cam-nvr-card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.cam-nvr-caps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cam-nvr-ws {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cam-nvr-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cam-nvr-date {
+  width: 152px;
+}
+
+.cam-nvr-ctrl-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+}
+
+.cam-nvr-readout {
+  font-size: 12px;
+  min-width: 128px;
+}
+
+.cam-nvr-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cam-tl-hours {
+  position: relative;
+  height: 16px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.cam-tl-hour {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.cam-tl-hour:first-child {
+  transform: none;
+}
+
+.cam-tl-hour:last-child {
+  transform: translateX(-100%);
+}
+
+.cam-tl-bar {
+  position: relative;
+  height: 46px;
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.cam-tl-ranges {
+  position: absolute;
+  inset: 0;
+}
+
+.cam-tl-range {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  min-width: 2px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(96, 165, 250, 0.88), rgba(59, 130, 246, 0.74));
+  cursor: pointer;
+  z-index: 1;
+}
+
+.cam-tl-range:hover,
+.cam-tl-range:focus-visible {
+  background: var(--accent-2);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35);
+}
+
+.cam-tl-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--warn);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cam-tl-status {
+  min-height: 18px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.cam-tl-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cam-tl-empty {
+  color: var(--muted);
+}
+
+.cam-tl-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--sev-high);
+}
+
+.cam-nvr-statusline {
+  min-height: 18px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cam-nvr-status-warn {
+  color: var(--warn);
+}
+
+.cam-nvr-mask .cam-mask-sub {
+  font-family: var(--mono);
+}
+
+/* ------------------------------------------------------- metrics panel ---- */
+
+.cam-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cam-metrics-status[hidden] {
+  display: none;
+}
+
+.cam-metrics-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cam-metrics-cards .cam-panel-loading,
+.cam-metrics-cards .cam-panel-empty {
+  grid-column: 1 / -1;
+}
+
+.cam-metric-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg1);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  min-width: 0;
+}
+
+.cam-metric-card:hover {
+  border-color: var(--accent);
+}
+
+.cam-metric-card.selected {
+  border-color: var(--accent);
+  background: rgba(59, 130, 246, 0.08);
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.35);
+}
+
+.cam-metric-card-k {
+  font-size: 11px;
+  color: var(--muted);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cam-metric-card-v {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.cam-metric-card-sub {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.cam-metrics-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cam-metrics-keyfield {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 170px;
+  min-width: 140px;
+}
+
+.cam-metrics-windows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cam-metrics-chart-panel {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cam-chart-wrap {
+  position: relative;
+  height: 170px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background: var(--bg1);
+  overflow: hidden;
+}
+
+.cam-chart-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cam-chart-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 14, 19, 0.72);
+  padding: 10px;
+  text-align: center;
+}
+
+.cam-chart-overlay[hidden] {
+  display: none !important;
+}
+
+.cam-chart-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cam-chart-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.cam-metrics-heat-panel {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cam-metrics-heat-panel[hidden] {
+  display: none !important;
+}
+
+.cam-heat {
+  display: grid;
+  gap: 1px;
+  aspect-ratio: 1 / 1;
+  max-width: 240px;
+  background: var(--border-soft);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cam-heat-cell {
+  display: block;
+  aspect-ratio: 1 / 1;
+  background: rgba(96, 165, 250, 0.08);
+}
+
+/* ---------------------------------------------------------- find panel ---- */
+
+.cam-find {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cam-find-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cam-find .panel.cam-find-panel {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: static;
+}
+
+.cam-find-dropzone {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.cam-find-drop-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cam-find-drop-meta .nvx-sub,
+.cam-find-drop-meta .nvx-hint {
+  word-break: break-word;
+}
+
+.cam-find-quick {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cam-find .nvx-find-grid {
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+}
+
+.cam-find .nvx-find-results {
+  min-height: 120px;
+}
+
+.cam-find .nvx-reid-status {
+  padding: 9px 11px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.cam-find .nvx-reid-status .nvx-sub {
+  word-break: break-word;
+}
+
+/* -------------------------------------------------------- events panel ---- */
+
+.cam-events {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cam-events-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cam-events-filters select.input {
+  width: auto;
+  min-width: 74px;
+  max-width: 128px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.cam-events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cam-event-row {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg1);
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  outline: none;
+}
+
+.cam-event-row:hover,
+.cam-event-row:focus-visible {
+  border-color: var(--accent);
+  border-left-color: var(--accent);
+}
+
+.cam-event-row.sev-border-info { border-left-color: var(--sev-info); }
+.cam-event-row.sev-border-low { border-left-color: var(--sev-low); }
+.cam-event-row.sev-border-medium { border-left-color: var(--sev-medium); }
+.cam-event-row.sev-border-high { border-left-color: var(--sev-high); }
+.cam-event-row.sev-border-critical { border-left-color: var(--sev-critical); }
+
+.cam-event-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cam-event-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 12px;
+  word-break: break-word;
+}
+
+.cam-event-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.cam-event-row .nvx-state-badge {
+  margin-left: auto;
+}
+
+.cam-ev-sev {
+  font-size: 10px;
+}
+
+.cam-events-pager {
+  display: flex;
+  justify-content: center;
+}
+
+.cam-events-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------ settings panel ---- */
+
+.cam-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cam-settings-section {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cam-settings-section.cam-section-flash {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.4);
+}
+
+.cam-settings-kindrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cam-settings-preview .nvx-evidence {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.cam-settings-save-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cam-settings .nvx-form-grid,
+.cam-stages-field .nvx-form-grid,
+.cam-nvr-form {
+  grid-template-columns: 1fr 1fr;
+}
+
+.cam-stages-field .stages-row {
+  padding: 8px;
+}
+
+.cam-nvr-status {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background: var(--bg1);
+}
+
+.cam-nvr-status-head {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cam-nvr-status-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.cam-nvr-status-rows .nvx-kv {
+  font-size: 12px;
+  padding: 2px 0;
+}
+
+.cam-nvr-probe-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--sev-high);
+  font-size: 12px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.cam-nvr-probe-ok {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ok);
+  font-size: 12px;
+}
+
+.cam-nvr-btnrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cam-data-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cam-data-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.cam-data-preview p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.cam-usage-list {
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: var(--bg1);
+}
+
+.cam-usage-list .nvx-kv {
+  font-size: 12px;
+  padding: 2px 0;
+}
+
+/* --------------------------------------------------------- responsive ---- */
+
+@media (max-width: 1180px) {
+  .cam-panel {
+    width: 360px;
+  }
+}
+
+@media (max-width: 900px) {
+  .cam-workspace {
+    flex-direction: column;
+  }
+
+  .cam-side {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    width: 100%;
+    position: static;
+  }
+
+  .cam-rail {
+    width: 100%;
+    min-height: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .cam-rail .flex-spacer {
+    display: none;
+  }
+
+  .cam-panel {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+  }
+
+  .cam-video-stage {
+    max-height: 56vh;
+  }
+
+  .cam-settings .nvx-form-grid,
+  .cam-stages-field .nvx-form-grid,
+  .cam-nvr-form {
+    grid-template-columns: 1fr;
+  }
+
+  .cam-page-wrap {
+    padding: 12px 12px 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cam-menu,
+  .cam-panel {
+    scroll-behavior: auto;
+  }
+}
+
+/* ==========================================================================
+   Camera workspace v3 — on-demand panels, enlarge drawing, Find entries,
+   family-aware rule editor controls.
+   ========================================================================== */
+
+/* "Find similar" entry button in the mode bar. */
+.cam-find-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Maximized rules panel: fills the workspace, video area hidden. */
+.cam-workspace.cam-workspace-max .cam-main {
+  display: none;
+}
+
+.cam-workspace.cam-workspace-max .cam-side {
+  flex: 1 1 auto;
+  width: 100%;
+  align-self: stretch;
+  position: static;
+}
+
+.cam-workspace.cam-workspace-max .cam-panel {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: none;
+}
+
+.cam-workspace.cam-workspace-max .cam-rules-editor {
+  height: min(62vh, 660px);
+}
+
+.cam-rules-head {
+  flex-wrap: wrap;
+}
+
+.cam-rules-max.active {
+  color: var(--accent-2);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+/* Rule editor toolbar controls (line width, delete zone) wrap cleanly. */
+.cam-rules-editor .nvx-draw-toolbar,
+.nvx-zone-editor-host .nvx-draw-toolbar {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+/* Find panel: compact ReID status, required-crop highlight, advanced filters. */
+.cam-find .nvx-reid-status {
+  padding: 6px 9px;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.cam-find .nvx-reid-status .nvx-sub {
+  display: inline;
+}
+
+.cam-find-dropzone.needs-crop {
+  border-color: rgba(245, 158, 11, 0.65);
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
+}
+
+.cam-find-dropzone.needs-crop .nvx-dropzone-hint,
+.cam-find-dropzone.needs-crop .cam-find-drop-meta .nvx-hint {
+  color: var(--sev-medium);
+}
+
+.cam-find-advanced {
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background: var(--bg1);
+  padding: 0 10px;
+}
+
+.cam-find-advanced > summary {
+  cursor: pointer;
+  padding: 7px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  user-select: none;
+}
+
+.cam-find-advanced[open] > summary {
+  color: var(--text);
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 8px;
+}
+
+.cam-find-advanced-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 10px;
+}
+
+/* Full-size rule drawing stage inside the camera workspace main area. */
+.cam-draw-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 210px);
+  min-height: 320px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg1);
+}
+
+.cam-draw-stage[hidden] {
+  display: none !important;
+}
+
+.cam-draw-stage .nvx-draw-root {
+  background: transparent;
+}
+
+/* Video-style no-signal overlay on the camera workspace live stage. */
+.cam-mask.cam-mask-nosignal {
+  background: rgba(5, 8, 12, 0.32);
+  overflow: hidden;
+}
+
+.cam-mask.cam-mask-nosignal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.035) 0 1px,
+    transparent 1px 3px
+  );
+  pointer-events: none;
+}
+
+.cam-mask.cam-mask-nosignal > :not(.cam-nosignal-retry) {
+  position: relative;
+  z-index: 1;
+}
+
+.cam-nosignal-text {
+  font-size: clamp(28px, 4.6vw, 56px);
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  line-height: 1.1;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.85);
+}
+
+.cam-mask-nosignal .cam-mask-sub {
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.cam-nosignal-retry {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  margin-top: 0;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #f3f6fb;
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.cam-mask.cam-mask-nosignal:hover .cam-nosignal-retry,
+.cam-mask.cam-mask-nosignal:focus-within .cam-nosignal-retry {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cam-nosignal-retry:hover {
+  background: rgba(0, 0, 0, 0.62);
+}
+
+/* ---- camera workspace Alerts panel ---------------------------------------- */
+
+.cam-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cam-alerts-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cam-alerts-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.cam-alerts-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.cam-alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cam-alert-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 9px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background: var(--bg1);
+  cursor: pointer;
+}
+
+.cam-alert-row:hover {
+  border-color: var(--border);
+  background: var(--panel2);
+}
+
+.cam-alert-sev {
+  flex-shrink: 0;
+  font-size: 10px;
+}
+
+.cam-alert-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cam-alert-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cam-alert-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.cam-alert-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.cam-alert-row:hover .cam-alert-actions,
+.cam-alert-row:focus-within .cam-alert-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  .cam-alert-actions {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.cam-alert-act {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.cam-alert-confirm:hover {
+  background: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+.cam-alert-fp:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
+.cam-alert-act:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.cam-alerts-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+
+.cam-alerts-link:hover {
+  color: var(--text);
+}

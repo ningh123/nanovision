@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="NanoVision — video surveillance and analytics console">
+  <title>NanoVision</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20rx='5.5'%20fill='%230a0e13'/%3E%3Crect%20x='1.2'%20y='1.2'%20width='21.6'%20height='21.6'%20rx='5'%20fill='none'%20stroke='%233b82f6'%20stroke-width='1.6'/%3E%3Cpath%20d='M4.5%2012s3-5%207.5-5%207.5%205%207.5%205-3%205-7.5%205-7.5-5-7.5-5Z'%20fill='none'%20stroke='%2360a5fa'%20stroke-width='1.6'/%3E%3Ccircle%20cx='12'%20cy='12'%20r='2.4'%20fill='%2360a5fa'/%3E%3C/svg%3E">
+  <!-- Inline dark background avoids a white flash before the stylesheet lands. -->
+  <style>
+    html { background: #0a0e13; }
+    body { background: #0a0e13; color: #e2e9f2; margin: 0; }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="/static/css/nanovision.css">
+  <!-- Shared page/form + draw-editor/modal styles must be available on every
+       entry route (the camera workspace and settings rules use them). -->
+  <link rel="stylesheet" id="nvx-pages-css" href="/static/css/pages.css">
+  <link rel="stylesheet" id="nvx-rules-css" href="/static/css/rules.css">
+</head>
+<body>
+  <div id="app"></div>
+  <noscript>
+    <div style="padding:2rem;font-family:system-ui,sans-serif;color:#e2e9f2;">
+      NanoVision requires JavaScript to run its console. Please enable JavaScript and reload.<br>
+      NanoVision 需要启用 JavaScript 才能运行控制台，请启用后刷新页面。
+    </div>
+  </noscript>
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

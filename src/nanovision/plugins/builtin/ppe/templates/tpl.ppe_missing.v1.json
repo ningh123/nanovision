@@ -1,0 +1,24 @@
+{
+  "id": "tpl.ppe_missing.v1",
+  "type": "label_rule",
+  "name": "PPE missing (no helmet)",
+  "category": "safety",
+  "description": "Raises a compliance alarm while a person stays inside the zone without a helmet (no helmet label from the 'ppe' stage). Clears shortly after every person in the zone wears one.",
+  "defaults": {
+    "objects": ["person"],
+    "confidence": 0.5,
+    "min_duration_seconds": 1.0,
+    "cooldown_seconds": 30.0,
+    "severity": "medium",
+    "resolve_mode": "auto",
+    "params": {
+      "mode": "require",
+      "require_labels": ["helmet"],
+      "label_stage": "ppe",
+      "clear_after_seconds": 3.0
+    }
+  },
+  "zone_hint": "Draw a polygon covering the mandatory-helmet area (site entrance, work floor, machinery aisle).",
+  "needs_zone": true,
+  "pack": "ppe"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "tpl.zone_count.v1",
+  "type": "zone_count",
+  "name": "Zone occupancy (live count)",
+  "category": "metric",
+  "description": "Metric-only live occupancy: emits zone.count (and per-class counts when enabled) plus the longest current dwell as a gauge. Powers live counter chips and occupancy widgets; no alarms.",
+  "defaults": {
+    "objects": ["person"],
+    "confidence": 0.5,
+    "min_duration_seconds": 0.0,
+    "cooldown_seconds": 0.0,
+    "severity": "low",
+    "resolve_mode": "manual",
+    "params": {
+      "per_class": true,
+      "interval_seconds": 1
+    }
+  },
+  "zone_hint": "Optionally draw the area to count; without a zone the full frame is counted.",
+  "needs_zone": false,
+  "pack": "footfall"
+}

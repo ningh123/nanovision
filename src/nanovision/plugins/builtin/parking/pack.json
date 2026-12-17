@@ -1,0 +1,12 @@
+{
+  "id": "parking",
+  "name": "Parking Management",
+  "version": "1.0.0",
+  "description": "Parking-lot management: no-parking zone enforcement with vehicle dwell alarms, plus tripwire in/out counters for gate and lane volume metrics. Works with the main detector's vehicle classes; no extra model stage required.",
+  "categories": ["vehicle", "metric"],
+  "stages": [],
+  "labels": {},
+  "template_ids": ["tpl.no_parking.v1", "tpl.counting.v1"],
+  "metrics": ["counting.count_in", "counting.count_out", "counting.count_net"],
+  "requirements": {"family_types": ["no_parking", "counting"]}
+}

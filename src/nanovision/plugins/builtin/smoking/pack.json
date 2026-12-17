@@ -1,0 +1,22 @@
+{
+  "id": "smoking",
+  "name": "Smoking Detection",
+  "version": "1.0.0",
+  "description": "Cigarette/smoke detection: a second-stage detector labels person crops for cigarette or smoke, and a forbid-style label rule raises an alarm while anyone carries those labels in the zone.",
+  "categories": ["safety", "behavior"],
+  "stages": [
+    {
+      "name": "smoke",
+      "kind": "detector",
+      "input": "crop:person",
+      "model": "custom:your_smoke_model.pt",
+      "classes": ["cigarette", "smoke", "none"],
+      "confidence": 0.4,
+      "run_every_ms": 500
+    }
+  ],
+  "labels": {"smoke": ["cigarette", "smoke", "none"]},
+  "template_ids": ["tpl.smoking.v1"],
+  "metrics": [],
+  "requirements": {"family_types": ["label_rule"]}
+}

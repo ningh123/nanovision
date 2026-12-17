@@ -1,0 +1,24 @@
+{
+  "id": "tpl.smoking.v1",
+  "type": "label_rule",
+  "name": "Smoking detected",
+  "category": "behavior",
+  "description": "Raises an alarm while a person inside the zone carries a cigarette or smoke label (from the 'smoke' stage). Useful for fuel stations, warehouses and smoke-free sites.",
+  "defaults": {
+    "objects": ["person"],
+    "confidence": 0.5,
+    "min_duration_seconds": 1.0,
+    "cooldown_seconds": 30.0,
+    "severity": "high",
+    "resolve_mode": "auto",
+    "params": {
+      "mode": "forbid",
+      "require_labels": ["cigarette", "smoke"],
+      "label_stage": "smoke",
+      "clear_after_seconds": 3.0
+    }
+  },
+  "zone_hint": "Draw a polygon covering the smoke-free area (pump island, loading dock, storage room).",
+  "needs_zone": true,
+  "pack": "smoking"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "tpl.counting.v1",
+  "type": "counting",
+  "name": "Tripwire counting (in/out)",
+  "category": "metric",
+  "description": "Metric-only tripwire counting: accumulates crossing counters per direction (counting.count_in / count_out / count_net) plus a rolling per-minute rate, without raising alarms. Line semantics match line crossing.",
+  "defaults": {
+    "objects": ["person"],
+    "confidence": 0.5,
+    "min_duration_seconds": 0.0,
+    "cooldown_seconds": 0.0,
+    "severity": "low",
+    "resolve_mode": "manual",
+    "params": {
+      "direction": "both",
+      "interval_seconds": 1
+    }
+  },
+  "zone_hint": "Draw a line across the path to count (doorway, gate, lane).",
+  "needs_zone": true,
+  "pack": "parking"
+}
